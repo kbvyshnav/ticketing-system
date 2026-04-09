@@ -14,7 +14,7 @@ def signup_view(request):
         )
 
         login(request, user)
-        return redirect('/')
+        return redirect('home')
 
     return render(request, 'accounts/signup.html')
 
@@ -28,6 +28,10 @@ def login_view(request):
 
         if user:
             login(request, user)
-            return redirect('/')
+            return redirect('home')
 
     return render(request, 'accounts/login.html')
+
+# Home page view ####################
+def home_view(request):
+    return render(request, 'home.html')
